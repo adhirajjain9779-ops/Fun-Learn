@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LifeXP</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+margin:0;
+}
+
+header{
+font-size:42px;
+padding:25px;
+font-weight:bold;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+margin:20px auto;
+padding:20px;
+width:360px;
+border-radius:15px;
+}
+
+button{
+padding:10px 18px;
+border:none;
+border-radius:10px;
+background:#00ffc3;
+cursor:pointer;
+margin:6px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.page{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+input{
+padding:8px;
+border-radius:8px;
+border:none;
+}
+
+#xp{
+font-size:24px;
+margin-bottom:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>🚀 LifeXP</header>
+
+<div id="xp">XP: <span id="xpCount">0</span></div>
+
+<!-- HOME -->
+
+<div class="card">
+<h3>Daily Missions</h3>
+<button onclick="showPage('missions')">Open</button>
+</div>
+
+<div class="card">
+<h3>Reading Corner</h3>
+<button onclick="showPage('reading1')">Open</button>
+</div>
+
+<div class="card">
+<h3>Kahoot Learning</h3>
+<p>Play a Kahoot quiz and claim XP.</p>
+<button onclick="addXP(60)">Finished Kahoot (+60 XP)</button>
+</div>
+
+<div class="card">
+<h2>📦 Bored Box</h2>
+
+<button onclick="spinWheel()">🎯 Daily Spin Wheel</button>
+
+<button onclick="startQuiz()">🧠 Brain Quiz</button>
+
+<button onclick="startTimer()">⚡ Speed Challenge</button>
+
+<button onclick="mysteryBox()">🎲 Mystery Box</button>
+
+<button onclick="friendChallenge()">⚔️ Friend Challenge</button>
+
+<button onclick="bossMission()">🚀 Boss Mission</button>
+
+</div>
+
+<div class="card">
+<h3>📅 Streak Tracker</h3>
+<p>Streak: <span id="streak">0</span> days</p>
+<button onclick="increaseStreak()">Complete Today</button>
+</div>
+
+<div class="card">
+<h3>😆 Meme Motivation</h3>
+<p id="memeText">Complete missions to unlock memes.</p>
+</div>
+
+<div class="card">
+<h3>🎮 Multiplayer Ideas</h3>
+<p>Future ideas for LifeXP:</p>
+<p>• XP Leaderboards with friends</p>
+<p>• Quiz battles</p>
+<p>• Team challenges</p>
+<p>• Weekly tournaments</p>
+</div>
+
+<!-- MISSIONS -->
+
+<div id="missions" class="page">
+
+<div class="card">
+
+<h2>Daily Missions</h2>
+
+<p>Drink a glass of water</p>
+<button onclick="addXP(10)">Complete (+10 XP)</button>
+
+<p>Do 10 push-ups</p>
+<button onclick="addXP(15)">Complete (+15 XP)</button>
+
+<p>Read for 5 minutes</p>
+<button onclick="addXP(20)">Complete (+20 XP)</button>
+
+<br><br>
+
+<button onclick="goHome()">Back</button>
+
+</div>
+
+</div>
+
+<!-- READING 1 -->
+
+<div id="reading1" class="page">
+
+<div class="card">
+
+<h2>Atomic Habits (Part 1)</h2>
+
+<p>
+Small habits may seem unimportant at first, but over time they create huge results.
+Improving just 1% every day leads to massive change in the future.
+Tiny daily actions shape who you become.
+</p>
+
+<button onclick="showPage('reading2')">Next</button>
+
+</div>
+
+</div>
+
+<!-- READING 2 -->
+
+<div id="reading2" class="page">
+
+<div class="card">
+
+<h2>Atomic Habits (Part 2)</h2>
+
+<p>
+Habits are like compound interest. The effects multiply over time.
+Instead of focusing on huge goals, build systems that make good habits automatic.
+</p>
+
+<button onclick="showPage('reading3')">Next</button>
+
+</div>
+
+</div>
+
+<!-- READING 3 -->
+
+<div id="reading3" class="page">
+
+<div class="card">
+
+<h2>Atomic Habits (Part 3)</h2>
+
+<p>
+Make habits obvious, easy, and satisfying.
+Start small and repeat daily.
+Consistency always beats intensity.
+</p>
+
+<button onclick="finishReading()">Finish Reading (+30 XP)</button>
+
+</div>
+
+</div>
+
+<!-- QUIZ -->
+
+<div id="quiz" class="page">
+
+<div class="card">
+
+<h3>🧠 10 Second Quiz</h3>
+
+<p>What planet do we live on?</p>
+<input id="q1">
+
+<p>5 + 7 = ?</p>
+<input id="q2">
+
+<p>Water freezes at 0°C (yes/no)</p>
+<input id="q3">
+
+<br><br>
+
+<button onclick="checkQuiz()">Submit</button>
+
+<br><br>
+
+<button onclick="goHome()">Back</button>
+
+</div>
+
+</div>
+
+<div id="timerPage" class="page">
+
+<div class="card">
+
+<h3>⚡ Speed Challenge</h3>
+
+<p>Timer: <span id="timer">30</span></p>
+
+<button onclick="runTimer()">Start</button>
+
+<br><br>
+
+<button onclick="goHome()">Back</button>
+
+</div>
+
+</div>
+
+<script>
+
+let xp=0
+
+function addXP(amount){
+xp+=amount
+document.getElementById("xpCount").innerText=xp
+showMeme()
+}
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>p.classList.remove("active"))
+
+document.getElementById(page).classList.add("active")
+
+window.scrollTo(0,0)
+
+}
+
+function goHome(){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>p.classList.remove("active"))
+
+}
+
+function finishReading(){
+addXP(30)
+goHome()
+}
+
+function spinWheel(){
+
+let missions=[
+"Do 20 jumping jacks",
+"Read 5 pages",
+"Drink water",
+"Stretch for 2 minutes"
+]
+
+let m=missions[Math.floor(Math.random()*missions.length)]
+
+alert("Today's mission: "+m)
+
+}
+
+function mysteryBox(){
+
+let items=[
+"+20 XP bonus",
+"10 pushups",
+"Read 3 pages",
+"Draw something creative"
+]
+
+let r=items[Math.floor(Math.random()*items.length)]
+
+alert("Mystery Box: "+r)
+
+if(r.includes("XP")) addXP(20)
+
+}
+
+function startQuiz(){
+showPage("quiz")
+}
+
+function checkQuiz(){
+
+let a1=document.getElementById("q1").value.toLowerCase()
+let a2=document.getElementById("q2").value
+let a3=document.getElementById("q3").value.toLowerCase()
+
+if(a1=="earth" && a2=="12" && a3=="yes"){
+
+addXP(50)
+
+alert("Perfect score! +50 XP")
+
+goHome()
+
+}
+
+else{
+
+alert("Not all correct")
+
+}
+
+}
+
+function startTimer(){
+showPage("timerPage")
+}
+
+function runTimer(){
+
+let t=30
+
+let interval=setInterval(function(){
+
+t--
+
+document.getElementById("timer").innerText=t
+
+if(t<=0){
+
+clearInterval(interval)
+
+addXP(30)
+
+alert("Challenge complete! +30 XP")
+
+goHome()
+
+}
+
+},1000)
+
+}
+
+function friendChallenge(){
+
+alert("Challenge a friend: Complete 5 missions today!")
+
+}
+
+function bossMission(){
+
+alert("Boss Mission: Spend 1 hour learning a new skill!")
+
+}
+
+let streak=0
+
+function increaseStreak(){
+
+streak++
+
+document.getElementById("streak").innerText=streak
+
+if(streak==3) alert("Bronze 🥉")
+if(streak==7) alert("Silver 🥈")
+if(streak==30) alert("Gold 🥇")
+
+}
+
+function showMeme(){
+
+let memes=[
+"XP grinding like a pro 🎮",
+"Your brain just leveled up 🧠",
+"Discipline > Motivation 😎",
+"Small habits = big results 🚀"
+]
+
+document.getElementById("memeText").innerText=
+memes[Math.floor(Math.random()*memes.length)]
+
+}
+
+</script>
+
+</body>
+</html>
